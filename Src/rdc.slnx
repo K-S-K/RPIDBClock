@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="rdc-bas/rdc-bas.csproj" />
+  <Project Path="rdc-lcd/rdc-lcd.csproj" />
+  <Project Path="rdc-net/rdc-net.csproj" />
+  <Project Path="rdc-rtc/rdc-rtc.csproj" />
+  <Project Path="rdc-svc/rdc-svc.csproj" />
+  <Project Path="rdc-xut/rdc-xut.csproj" />
+</Solution>

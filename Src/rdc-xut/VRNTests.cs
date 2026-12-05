@@ -13,7 +13,27 @@ public class VRNTests
 {
     private JsonSerializerOptions _jso = new() { WriteIndented = true };
 
-    private string _dir = "/Users/ksk-work/Projects/RPI/RPIDBClock/Doc/MyVRN";
+    private string _dir = FindTestDataDir();
+
+    /// <summary>
+    /// Walks up from the test assembly folder to the repo root and returns
+    /// its Doc/MyVRN folder, so the tests do not depend on where the repo is cloned.
+    /// </summary>
+    private static string FindTestDataDir()
+    {
+        string relative = Path.Combine("Doc", "MyVRN");
+
+        for (DirectoryInfo? dir = new(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
+        {
+            string candidate = Path.Combine(dir.FullName, relative);
+
+            if (Directory.Exists(candidate))
+                return candidate;
+        }
+
+        throw new DirectoryNotFoundException(
+            $"Could not find '{relative}' in any parent of '{AppContext.BaseDirectory}'.");
+    }
 
     //[Fact]
     [Theory]
@@ -22,7 +42,6 @@ public class VRNTests
     public void VRNResponceParseTest(string fileName, int tripCount, string firstTrip)
     {
         // Path to the JSON file
-        // string jsonFilePath = "/Users/ksk-work/Projects/RPI/RPIDBClock/Doc/MyVRN/Responce2.json";
         string jsonFilePath = Path.Combine(_dir, fileName);
 
         // Read the JSON file

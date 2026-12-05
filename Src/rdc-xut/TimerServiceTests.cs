@@ -6,7 +6,7 @@ namespace RPIDBClock.Tests;
 public class TimerServiceTests
 {
     [Fact]
-    public async void TimerServiceTest()
+    public async Task TimerServiceTest()
     {
         int tickCount = 0;
         int period = 50;

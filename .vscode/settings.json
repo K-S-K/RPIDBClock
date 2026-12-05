@@ -9,6 +9,7 @@
         "IRTC",
         "journalctl",
         "RPIDB",
-        "setaf"
+        "setaf",
+        "slnx"
     ]
 }

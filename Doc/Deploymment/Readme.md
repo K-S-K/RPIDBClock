@@ -2,14 +2,16 @@
 
 Two different deployment types are implemented for this project.
 
-- Source-code deployment is intended for development and experimentation (requires .NET SDK).
-- Binary deployment is intended for stable, repeatable production use (requires .NET Runtime or SDK).
+- Source-code deployment is intended for development and experimentation (requires the .NET 10 SDK on the target).
+- Binary deployment is intended for stable, repeatable production use (requires the ASP.NET Core Runtime 10 or the .NET 10 SDK on the target).
 
 In this project, “production deployment” means running the clock as a long-lived systemd service on the target Raspberry Pi.
 
+The binary is published framework-dependent (`--self-contained false`), so it does not include the runtime. The service is an ASP.NET Core application, so the plain .NET Runtime is not enough: the target needs the **ASP.NET Core Runtime 10**, which includes it.
+
 **Note:** Before deployment, assume that:
 
-- .NET runtime and/or SDK is installed on the target
+- the ASP.NET Core Runtime 10 and/or the .NET 10 SDK is installed on the target (check with `dotnet --list-runtimes` and `dotnet --list-sdks`)
 - user has permission to manage the service
 - systemd is available and configured
 - SSH access is configured
