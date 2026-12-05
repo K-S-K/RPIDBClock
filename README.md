@@ -39,8 +39,15 @@ Built to explore how expressive and maintainable .NET can be in automation and e
 - It has a hardcoded schedule of the trains I need to monitor for the commute, and displays the closest trains I can reach from my workplace.
 - For this project, I used an older Raspberry Pi 3B (just because I own it), so it is more than possible with a modern one, and I expect it to have a shorter startup time and faster remote debugging.
 
-### Possible Future Development Directions
+### Requirements
 
+- **.NET 10**: all projects target `net10.0`. The solution file is [Src/rdc.slnx](Src/rdc.slnx), in the XML-based `.slnx` format.
+- **Developer machine**: .NET 10 SDK, to build, test, and publish.
+- **Raspberry Pi**: ASP.NET Core Runtime 10 for the binary deployment, or the .NET 10 SDK for the source-code deployment. See the [deployment procedure](./Doc/Deploymment/Readme.md).
+- **Hardware access**: [System.Device.Gpio](https://www.nuget.org/packages/System.Device.Gpio) 4.x for I2C.
+- **Tests**: xUnit.
+
+### Possible Future Development Directions
 
 - Add PWM brightness control for the display, with a photo-resistor to comply with the environmental conditions.
 - Find out how to reliably integrate with the actual live train schedule with train delays. Because it's a shame to have a hardcoded schedule. Currently, I limited it by filtering one of the DB-scheduling service responses.
